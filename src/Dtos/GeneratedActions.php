@@ -16,6 +16,8 @@ use function trim;
 
 final readonly class GeneratedActions
 {
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     /**
      * @param Collection<int, GeneratedAction> $actions
      */
@@ -72,7 +74,7 @@ final readonly class GeneratedActions
     private static function parse(string $value, string $option): Collection
     {
         $names = (new Collection(explode(',', $value)))
-            ->map(static fn (string $name): string => trim($name))
+            ->map(static fn (string $name): string => trim($name, self::TRIMMED_CHARACTERS))
             ->filter(static fn (string $name): bool => $name !== '')
             ->values();
 

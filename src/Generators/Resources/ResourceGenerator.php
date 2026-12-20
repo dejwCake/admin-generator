@@ -12,6 +12,8 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 abstract class ResourceGenerator extends Generator
 {
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     abstract protected function buildView(): string;
 
     /** @return array<array<string|int>> */
@@ -122,8 +124,8 @@ abstract class ResourceGenerator extends Generator
         $body = substr($content, $bodyStart, $endPos - $bodyStart);
 
         $entries = [];
-        foreach (preg_split('/\R/', trim($body)) ?: [] as $line) {
-            $line = trim($line);
+        foreach (preg_split('/\R/', trim($body, self::TRIMMED_CHARACTERS)) ?: [] as $line) {
+            $line = trim($line, self::TRIMMED_CHARACTERS);
             if ($line === '') {
                 continue;
             }

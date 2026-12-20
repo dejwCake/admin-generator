@@ -21,6 +21,8 @@ final class GenerateUser extends Command
 
     private const string TABLE_NAME = 'users';
 
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     /**
      * The name and signature of the console command.
      *
@@ -369,7 +371,7 @@ final class GenerateUser extends Command
         }
 
         $relations = (new Collection($belongsToMany !== null ? explode(',', $belongsToMany) : []))
-            ->map(static fn (string $relation): string => trim($relation))
+            ->map(static fn (string $relation): string => trim($relation, self::TRIMMED_CHARACTERS))
             ->filter();
         if (!$relations->contains('roles')) {
             $relations->push('roles');
